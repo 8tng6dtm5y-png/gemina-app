@@ -8,8 +8,10 @@
   ];
   const now = new Date();
   const month = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit' }).format(now);
-  const monthlyPlayers = {};
-  const featured = players.find(player => player.name === monthlyPlayers[month]);
+  const monthlyPlayers = {
+    '2026-11': { name: 'Karim', photo: 'karim', message: 'Premio riscattato, il giocatore del mese che segna più autogol' }
+  };
+  const featured = monthlyPlayers[month];
   const edition = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric', timeZone: 'Europe/Rome' }).format(now);
   const key = 'gemina-figurina-' + month;
   const start = document.querySelector('#inizia-memory');
@@ -32,6 +34,7 @@
     portrait.src = 'media/' + featured.photo + '.webp';
     portrait.alt = featured.name;
     prize.replaceChildren(portrait, textNode('small', 'Figurina di ' + edition), textNode('strong', featured.name));
+    if (featured.message) prize.append(textNode('p', featured.message));
     prize.hidden = false;
   }
   function cover(button, position) {
@@ -74,7 +77,7 @@
     first = null;
     pairs = 0;
     board.replaceChildren();
-    const selected = Array.from({length: 3}, (_, i) => players[(Math.max(0, players.indexOf(featured)) + i) % players.length]);
+    const selected = players.slice(0, 3);
     const deck = [...selected, ...selected];
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
