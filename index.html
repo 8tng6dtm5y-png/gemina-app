@@ -9,11 +9,13 @@
 <link rel="icon" href="media/stemma.webp">
 <link rel="stylesheet" href="style.css?v=prossima-partita-20261120">
 <script defer src="site.js?v=calendario-20261129"></script>
+<link rel="stylesheet" href="figurine.css">
+<script defer src="figurine.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrapper head">
 <a class="brand" href="#home"><img src="media/stemma.webp" alt=""><span>GEMINA <b>FC</b></span></a>
-<nav aria-label="Navigazione principale" id="navigation"><a href="#storia">Il club</a><a href="#partite">Partite</a><a href="#contatti">Contatti</a><button type="button" data-access>Area giocatori</button></nav>
+<nav aria-label="Navigazione principale" id="navigation"><a href="#storia">Il club</a><a href="#partite">Partite</a><a href="#gioco">Gioca</a><a href="#contatti">Contatti</a><button type="button" data-access>Area giocatori</button></nav>
 <button type="button" class="menu" aria-label="Apri menu" aria-expanded="false" aria-controls="navigation">☰</button>
 </div></header>
 <main id="home">
@@ -40,6 +42,10 @@
 <section class="fan side-panel" aria-label="La squadra in campo">
 <div class="photo-edge left" aria-hidden="true"><img src="media/capitano.webp" alt="" loading="lazy" decoding="async"><img src="media/edwin-rete.webp" alt="" loading="lazy" decoding="async"><img src="media/numero-20.webp" alt="" loading="lazy" decoding="async"></div><div class="photo-edge right" aria-hidden="true"><img src="media/portiere.webp" alt="" loading="lazy" decoding="async"><img src="media/edwin-campo.webp" alt="" loading="lazy" decoding="async"><img src="media/panchina.webp" alt="" loading="lazy" decoding="async"></div>
 <div class="wrapper section-copy"><h2>La squadra<br>in campo</h2></div>
+</section>
+<section id="gioco" class="wrapper figurine" aria-labelledby="gioco-titolo">
+<div><p class="eyebrow">LE FIGURINE DI GEMINA FC</p><h2 id="gioco-titolo">Memory di squadra</h2><p>Gira due carte alla volta. Trova le tre coppie per sbloccare la figurina del mese.</p><button class="button lime" id="inizia-memory" type="button">Gioca</button><p id="memory-stato" role="status"></p></div>
+<div><div id="memory-campo" aria-label="Carte da gioco"></div><div id="memory-premio" hidden></div></div>
 </section>
 <section id="sponsor" class="wrapper sponsors"><div><p class="eyebrow">PARTNER</p><h2>I nostri sponsor</h2></div><div class="sponsor light"><img src="media/chicchissimo.webp" alt="Chicchissimo" loading="lazy"></div><a class="sponsor" href="https://direttodacri.com"><img src="media/diretto.webp" alt="DirettodaCri.com" loading="lazy"></a><div class="sponsor light"><img src="media/lachiusa-tattoo-club.webp" alt="Lachiusa Tattoo Club" loading="lazy"></div></section>
 <section id="contatti" class="contact"><div class="wrapper contact-grid"><img src="media/squadra-spogliatoio.webp" alt="La GEMINA FC riunita nello spogliatoio" width="1536" height="1152" loading="lazy"><div><h2>Unisciti a noi</h2><p>Vuoi giocare con la Gemina o proporci una collaborazione?</p><div class="actions"><a class="button lime" href="https://www.instagram.com/gemina_fc/">Gioca con noi</a><a class="button outline" href="https://ig.me/m/gemina_fc">Collabora con noi</a></div><p>Scrivici su Instagram a <strong>@gemina_fc</strong>.</p></div></div></section>
