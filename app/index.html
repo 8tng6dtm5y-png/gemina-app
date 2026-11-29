@@ -766,7 +766,6 @@ function subscribeCampo(db){
   if(S.canEdit){S.mode="admin";S.admin=true;S.tab=lsGet("gemina-tab")||"rosa"}
   else if(!(await openFromLink()))await restoreSession();
   S.ready=true;render();if(S.canEdit)SB.offerImport();
-  refreshFanAwards().then(()=>{if(fanAwards.length)render()}).catch(console.error);
 })();
 async function restoreSession(){
   const s=getSess(); if(!s)return;
@@ -868,55 +867,6 @@ async function currentDigest(){
   return hex(new Uint8Array(await crypto.subtle.digest("SHA-256",te.encode(s))));
 }
 let pubTok=0;
-let fanAwards=[];
-let fanPolls=[];
-let fanCandidates={};
-
-async function refreshFanAwards(){
-  if(!SB.client)return;
-  const [polls,results,feed]=await Promise.all([
-    SB.client.from("gemina_sondaggi").select("*"),
-    SB.client.from("gemina_risultati_tifosi").select("*").order("voti",{ascending:false}),
-    SB.client.from("gemina_partite_web").select("partite").eq("id","c8").maybeSingle()
-  ]);
-  if(polls.error||results.error||feed.error)return;
-  fanPolls=polls.data;
-  const matches=feed.data?.partite||[];
-  fanCandidates=Object.fromEntries(fanPolls.map(p=>{
-    const match=matches.find(m=>m.data===p.data&&m.avversario===p.avversario);
-    return [p.id,match?.candidati||[]];
-  }));
-  fanAwards=fanPolls.flatMap(p=>{
-    const scores=results.data.filter(r=>r.sondaggio===p.id);
-    const best=scores[0];
-    return best&&scores[1]?.voti!==best.voti?[{...best,titolo:p.titolo}]:[];
-  });
-}
-
-async function viewFanVotes(){
-  await refreshFanAwards();
-  const {data,error}=await SB.client.from("gemina_voti_tifosi").select("sondaggio,tifoso,candidato,votato_il").order("votato_il",{ascending:false});
-  if(error){toast("Registro dei voti non disponibile.");return}
-  const modal=document.createElement("dialog");
-  modal.style.cssText="width:min(92vw,760px);max-height:80vh;overflow:auto";
-  const playerName=(poll,id)=>fanCandidates[poll]?.find(p=>p.id===id)?.nome||playerById(id)?.nome||"Giocatore non disponibile";
-  modal.innerHTML=`<form method="dialog"><button class="btn sm">Chiudi</button></form><h2>Voti dei tifosi</h2>${
-    fanPolls.map(p=>{
-      const award=fanAwards.find(w=>w.sondaggio===p.id);
-      const votes=data.filter(v=>v.sondaggio===p.id);
-      const totals={};for(const v of votes)totals[v.candidato]=(totals[v.candidato]||0)+1;
-      return `<section><h3>${esc(p.titolo)}</h3>${award?`<p><b>MVP dei tifosi: ${esc(playerName(p.id,award.candidato))}</b></p>`:""}
-      <p>${Object.entries(totals).map(([id,n])=>`${esc(playerName(p.id,id))}: ${n}`).join(" · ")||"Nessun voto registrato."}</p>
-      ${votes.length?`<ul>${votes.map(v=>`<li>${esc(playerName(p.id,v.candidato))} · ${esc(new Date(v.votato_il).toLocaleString("it-IT",{timeZone:"Europe/Rome"}))} · account ${esc(v.tifoso.slice(0,8))}</li>`).join("")}</ul>`:""}</section>`;
-    }).join("")
-  }`;
-  document.body.append(modal);
-  modal.addEventListener("close",()=>modal.remove(),{once:true});
-  modal.showModal();
-}
-document.addEventListener("click",e=>{
-  if(S.canEdit&&e.target.closest("[data-open-fan-votes]"))viewFanVotes();
-});
 async function updatePub(){
   const el=$("#pub");if(!el)return;
   if(S.mode!=="admin"){el.hidden=true;return}
@@ -924,7 +874,7 @@ async function updatePub(){
   const tok=++pubTok,d=await currentDigest();if(tok!==pubTok)return;
   const cur=snapPart(S.campo),fresh=!!cur&&cur.dig===d;
   el.hidden=false;el.className="pubbar "+(fresh?"ok":"due");
-  el.innerHTML=`<div class="pub-in"><span>${fresh?`I giocatori vedono i dati aggiornati`:`I giocatori non vedono ancora le ultime modifiche`}${cur&&cur.at?` <span class="small">· ultima pubblicazione ${new Date(cur.at).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</span>`:""}</span>${fresh?"":`<button class="btn sm go" data-publish>Pubblica per i giocatori</button>`}${S.campo==="c8"?`<button class="btn sm go" data-publish-web>Pubblica calendario sul sito</button> <button class="btn sm" data-open-fan-votes>Voti dei tifosi${fanAwards.length?` · ${fanAwards.length} premi`:""}</button>`:""}</div>`;
+  el.innerHTML=`<div class="pub-in"><span>${fresh?`I giocatori vedono i dati aggiornati`:`I giocatori non vedono ancora le ultime modifiche`}${cur&&cur.at?` <span class="small">· ultima pubblicazione ${new Date(cur.at).toLocaleString("it-IT",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</span>`:""}</span>${fresh?"":`<button class="btn sm go" data-publish>Pubblica per i giocatori</button>`}${S.campo==="c8"?`<button class="btn sm go" data-publish-web>Pubblica calendario sul sito</button>`:""}</div>`;
 }
 async function publishPublicCalendar(btn){
   if(!S.canEdit||S.campo!=="c8"||!S.loaded.p||!S.loaded.m)return;
@@ -1911,10 +1861,7 @@ function viewScheda(){
   if(S.confirm==="del:"+p.id)h+=`<div class="confirm">Rimuovere ${esc(p.nome)}? Le sue statistiche nelle giornate restano salvate. <button class="btn sm danger" data-delyes="${p.id}">Sì, rimuovi</button><button class="btn sm" data-cancel>Annulla</button></div>`;
   if(S.admin&&S.editPlayer===p.id)h+=editPlayerForm(p);
   h+=`<section class="hero"><div class="big num">${esc(p.numero||"–")}</div><div><h2>${esc(p.nome)}</h2><div class="meta"><span>${esc(p.ruolo)}</span>${statePill(p)}${isC5()&&p.gemina?'<span class="pill p-purple">Gioca anche nella Gemina</span>':""}${potmBadges(p.id)}</div></div></section>`;
-  const supporterAwards=S.campo==="c8"?fanAwards.filter(w=>w.candidato===p.id):[];
-  for(const w of supporterAwards)h+=`<div class="panel"><strong>MVP dei tifosi</strong><p>Complimenti! Sei stato votato come miglior giocatore di ${esc(w.titolo)}.</p></div>`;
   h+=`<div class="tiles">
-    ${S.campo==="c8"?tile("Premi dei tifosi",supporterAwards.length,supporterAwards.length>0):""}
     ${tile("Presenze",t.pres)}${tile("Minuti",t.min+"'")}${tile("Gol",t.gol,true)}${tile("Assist",t.ass,true)}
     ${tile("Media voto",fmtVoto(t.media))}${tile("Media squadra",fmtVoto(teamAvg()))}${tile("Premi MVP",t.mvp,t.mvp>0)}
     ${tile("Ammonizioni",`<span class="card-y"></span>${t.gialli}`)}${tile("Espulsioni",`<span class="card-r"></span>${t.rossi}`)}
