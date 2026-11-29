@@ -8,9 +8,8 @@
   ];
   const now = new Date();
   const month = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit' }).format(now);
-  const [year, n] = month.split('-').map(Number);
-  const offset = ((year - 2026) * 12 + n - 11) % players.length;
-  const featured = players[(offset + players.length) % players.length];
+  const monthlyPlayers = {};
+  const featured = players.find(player => player.name === monthlyPlayers[month]);
   const edition = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric', timeZone: 'Europe/Rome' }).format(now);
   const key = 'gemina-figurina-' + month;
   const start = document.querySelector('#inizia-memory');
@@ -24,6 +23,11 @@
     return node;
   }
   function showPrize() {
+    if (!featured) {
+      prize.replaceChildren(textNode('small', edition), textNode('strong', 'Figurina sbloccata'), textNode('p', 'Giocatore in arrivo. Torna qui dopo l’annuncio per scoprire la tua figurina.'));
+      prize.hidden = false;
+      return;
+    }
     const portrait = new Image();
     portrait.src = 'media/' + featured.photo + '.webp';
     portrait.alt = featured.name;
@@ -60,7 +64,7 @@
     status.textContent = 'Coppie trovate: ' + pairs + ' su 3.';
     if (pairs === 3) {
       showPrize();
-      status.textContent = 'Hai sbloccato la figurina di ' + featured.name + '!';
+      status.textContent = featured ? 'Hai sbloccato la figurina di ' + featured.name + '!' : 'Memory completato!';
       try { localStorage.setItem(key, '1'); } catch { /* Available for this visit. */ }
     }
   }
@@ -70,7 +74,7 @@
     first = null;
     pairs = 0;
     board.replaceChildren();
-    const selected = Array.from({length: 3}, (_, i) => players[(players.indexOf(featured) + i) % players.length]);
+    const selected = Array.from({length: 3}, (_, i) => players[(Math.max(0, players.indexOf(featured)) + i) % players.length]);
     const deck = [...selected, ...selected];
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
