@@ -847,6 +847,13 @@ function applyPlayerCampo(c){
   if(c==="c8" && Date.parse(snapPart(c)?.at)<=Date.parse("2026-11-29T03:53:04.562Z"))applyAmaCupNovember();
   if(c==="c8" && Date.parse(snapPart(c)?.at)<Date.parse("2026-12-04T00:45:28Z") && !S.classifica.some(r=>num(r.v)+num(r.n)+num(r.p)>7))applyAmaCupDecember();
   if(c==="a5" && Date.parse(snapPart(c)?.at)<Date.parse("2026-12-04T01:01:33Z"))applyAmaCupC5December();
+  if(c==="a5" && Date.parse(snapPart(c)?.at)<Date.parse("2026-12-04T01:25:06Z")){
+    const f={"id":"c5-amacup-2026-11-30","numero":5,"data":"2026-11-30","orario":"20:30","avversario":"TRINACRIA FUTSAL","casa":"trasferta","luogo":"CS Don Dante Caprioglio","gf":3,"gs":0,"aTavolino":true,"stats":{},"tattiche":[],"modulo":""};
+    const i=S.matches.findIndex(m=>m.id===f.id||(m.data===f.data&&num(m.numero)===f.numero));
+    if(i<0)S.matches=[...S.matches,f];
+    else if(!isPlayed(S.matches[i]))S.matches=S.matches.map((m,j)=>j===i?{...m,gf:f.gf,gs:f.gs,aTavolino:true}:m);
+    else if(num(S.matches[i].gf)===3&&num(S.matches[i].gs)===0)S.matches=S.matches.map((m,j)=>j===i?{...m,aTavolino:true}:m);
+  }
   S.loaded={p:true,m:true};S.mode="player";S.admin=false;S.me=a.pid;S.myPay=a.pay;
 }
 function logout(){const wasPlayer=S.mode==="player";setSess(null);S.mode=null;S.admin=false;S.me=null;S.myPay=null;S.editing=null;S.viewing=null;lsSet("gemina-tab","");
@@ -1946,7 +1953,7 @@ function viewGiornate(){
   for(const m of S.matches){
     const played=m.gf!==""&&m.gf!=null;const mvp=playerById(m.mvp);
     const nConv=S.players.filter(p=>lineupOf(m,p.id)).length;
-    const res=played?(num(m.gf)>num(m.gs)?["Vittoria","s-ok"]:num(m.gf)<num(m.gs)?["Sconfitta","s-bad"]:["Pareggio","s-warn"]):nConv?["Formazione pronta","s-warn"]:["Da giocare","s-mute"];
+    const res=played?(num(m.gf)>num(m.gs)?[m.aTavolino?"Vittoria a tavolino":"Vittoria","s-ok"]:num(m.gf)<num(m.gs)?["Sconfitta","s-bad"]:["Pareggio","s-warn"]):nConv?["Formazione pronta","s-warn"]:["Da giocare","s-mute"];
     h+=`<button class="match" data-match="${m.id}"><span class="md">${m.turnoCoppa?"Qualificazioni · turno "+esc(m.turnoCoppa):esc(m.numero||"–")+"ª giornata"} · ${fmtDate(m.data)} · ${m.casa==="trasferta"?"Trasferta":"Casa"}${m.luogo?" · "+esc(m.luogo):""}</span>
       <span class="vs">${esc(CAMPI[S.campo].nome)} – ${esc(m.avversario||"?")}</span>
       <span class="row"><span class="score num">${played?`${num(m.gf)} – ${num(m.gs)}`:"– : –"}</span><span class="pill ${res[1]}">${res[0]}</span></span>
@@ -1970,7 +1977,8 @@ function viewMatchRead(m){
   const played=isPlayed(m);
   let h=`<div class="spread"><button class="btn sm" data-back>← Tutte le giornate</button>${S.admin?`<div class="row"><button class="btn sm" data-edit="${m.id}" data-f="pre">Modifica formazione</button><button class="btn sm go" data-edit="${m.id}" data-f="post">${played?"Modifica pagelle":"Inserisci risultato e pagelle"}</button><button class="btn sm${S.ig===m.id?" go":""}" data-igopen="${m.id}">${S.ig===m.id?"Chiudi grafica":"Grafica Instagram"}</button></div>`:""}</div><h2>${esc(m.numero)}ª giornata · ${esc(CAMPI[S.campo].nome)} – ${esc(m.avversario)}</h2>
   <div class="muted">${fmtDate(m.data)}${m.orario?" · ore <b>"+esc(m.orario)+"</b>":""} · ${m.casa==="trasferta"?"Trasferta":"Casa"}${m.luogo?" · "+esc(m.luogo):""}${m.modulo?` · Modulo <b>${esc(m.modulo)}</b>`:""}${played?` · Risultato <b class="num">${num(m.gf)}–${num(m.gs)}</b>`:""}</div>`;
-  if(!played&&m.data)h+=`<div class="row">${calBtn(matchCal(m))}</div>`;
+  if(played&&m.aTavolino)h+=`<div><span class="pill s-ok">Vittoria a tavolino</span></div>`;
+   if(!played&&m.data)h+=`<div class="row">${calBtn(matchCal(m))}</div>`;
   if(S.admin&&S.ig===m.id)h+=igPanel(m);
   if(!played)h+=oppPanel(m);
   h+=precPanel(m);
@@ -2146,6 +2154,7 @@ async function saveMatch(){
     if(Object.keys(clean).length&&playerById(pid))stats[pid]=clean;
   }
   const body={numero:num(d.numero)||null,data:d.data||"",orario:d.orario||"",avversario:String(d.avversario).trim(),casa:d.casa||"casa",modulo:String(d.modulo||"").trim(),gf:d.gf===""?"":num(d.gf),gs:d.gs===""?"":num(d.gs),obiettivoSquadra:d.obiettivoSquadra||"",luogo:String(d.luogo||"").trim(),stats,mvp:d.mvp&&playerById(d.mvp)?d.mvp:null,tattiche:Array.isArray(d.tattiche)?d.tattiche:[]};
+   if(d.aTavolino)body.aTavolino=true;
   if(d.competizione==="Coppa"){body.competizione="Coppa";body.turnoCoppa=d.turnoCoppa;}
   body.modulo=body.modulo||moduli()[0];
   const tmp={...d,stats,modulo:body.modulo};body.posti=resolvePosti(tmp);
