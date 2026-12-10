@@ -11,7 +11,7 @@
   const monthlyPlayers = {
     '2026-11': { name: 'Karim', photo: 'karim', message: 'Premio riscattato, il giocatore del mese che segna più autogol' }
   };
-  const featured = monthlyPlayers[month];
+  const featured = monthlyPlayers[month] || (month === '2026-12' ? { name: 'Stemma Gemina FC', photo: 'stemma', message: 'Hai sbloccato la figurina speciale del club!' } : null);
   const edition = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric', timeZone: 'Europe/Rome' }).format(now);
   const key = 'gemina-figurina-' + month;
   const start = document.querySelector('#inizia-memory');
@@ -77,7 +77,9 @@
     first = null;
     pairs = 0;
     board.replaceChildren();
-    const selected = players.slice(0, 3);
+    const available = [...players];
+    const selected = [];
+    while (selected.length < 3) selected.push(available.splice(Math.floor(Math.random() * available.length), 1)[0]);
     const deck = [...selected, ...selected];
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
