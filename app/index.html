@@ -2802,12 +2802,13 @@ function viewCassa(){
 }
 
 /* ---------- STAGIONE: andamento e classifica ---------- */
-function seasonRecord(){
-  const ms=S.matches.filter(isPlayed).sort((a,b)=>String(a.data).localeCompare(String(b.data))||num(a.numero)-num(b.numero));
+function seasonRecord(matches=S.matches){
+  const ms=matches.filter(isPlayed).sort((a,b)=>String(a.data).localeCompare(String(b.data))||num(a.numero)-num(b.numero));
   const r={g:ms.length,v:0,n:0,p:0,gf:0,gs:0,cs:0,ms};
   for(const m of ms){const f=num(m.gf),s=num(m.gs);r.gf+=f;r.gs+=s;if(f>s)r.v++;else if(f<s)r.p++;else r.n++;if(s===0)r.cs++}
   r.pt=r.v*3+r.n;return r;
 }
+function leagueRecord(){return seasonRecord(S.matches.filter(m=>!m.turnoCoppa&&["","campionato"].includes(String(m.competizione||"").trim().toLowerCase())))}
 const shortName=s=>{const w=String(s||"?").trim().split(/\s+/)[0]||"?";return w.length>9?w.slice(0,8)+"…":w};
 function roundTop(x,y,w,h){const r=Math.min(4,h,w/2);return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
 function goalsChart(ms){
@@ -2859,7 +2860,7 @@ function classificaPanel(){
         h+=`<tr class="${r.noi?"noi":""}"><td class="n num"><b>${i+1}°</b></td><td><input type="text" id="cl-squadra" value="${esc(r.squadra)}" aria-label="Nome squadra"></td><td class="n">–</td>${["v","n","p","gf","gs"].map(k=>`<td class="n"><input type="number" min="0" id="cl-${k}" value="${r[k]}" aria-label="${{v:"Vittorie",n:"Pareggi",p:"Sconfitte",gf:"Gol fatti",gs:"Gol subiti"}[k]}"></td>`).join("")}<td class="n">–</td><td class="n">–</td><td><div class="row nowrap"><button class="btn sm go" data-clsave="${r.id}">Salva</button><button class="btn sm" data-clcancel>Annulla</button></div></td></tr>`;
         return;
       }
-      h+=`<tr class="${r.noi?"noi":""}"><td class="n num"><b>${i+1}°</b></td><td><b>${esc(r.squadra)}</b></td><td class="n">${r.g}</td><td class="n">${r.v}</td><td class="n">${r.n}</td><td class="n">${r.p}</td><td class="n">${r.gf}</td><td class="n">${r.gs}</td><td class="n">${r.dr>0?"+":""}${r.dr}</td><td class="n"><b>${r.pt}</b></td>${A?`<td><div class="row nowrap"><button class="btn sm" data-cledit="${r.id}">Modifica</button>${r.noi?`<button class="btn sm" data-clsync="${r.id}" title="Prende vittorie, pareggi, sconfitte e gol dalle giornate">Prendi dalle giornate</button>`:""}<button class="btn sm danger" data-cldel="${r.id}">Elimina</button></div></td>`:""}</tr>`;
+      h+=`<tr class="${r.noi?"noi":""}"><td class="n num"><b>${i+1}°</b></td><td><b>${esc(r.squadra)}</b></td><td class="n">${r.g}</td><td class="n">${r.v}</td><td class="n">${r.n}</td><td class="n">${r.p}</td><td class="n">${r.gf}</td><td class="n">${r.gs}</td><td class="n">${r.dr>0?"+":""}${r.dr}</td><td class="n"><b>${r.pt}</b></td>${A?`<td><div class="row nowrap"><button class="btn sm" data-cledit="${r.id}">Modifica</button>${r.noi?`<button class="btn sm" data-clsync="${r.id}" title="Prende vittorie, pareggi, sconfitte e gol dalle sole partite di campionato">Prendi dalle giornate</button>`:""}<button class="btn sm danger" data-cldel="${r.id}">Elimina</button></div></td>`:""}</tr>`;
       if(A&&S.confirm==="cl:"+r.id)h+=`<tr><td colspan="11"><div class="confirm">Togliere ${esc(r.squadra)} dalla classifica? <button class="btn sm danger" data-cldelyes="${r.id}">Sì, togli</button><button class="btn sm" data-cancel>Annulla</button></div></td></tr>`;
     });
     h+=`</tbody></table></div><div class="muted small">G partite giocate · V vittorie · N pareggi · P sconfitte · GF gol fatti · GS gol subiti · DR differenza reti · Pt punti (3 a vittoria, 1 a pareggio)</div>`;
@@ -3126,7 +3127,7 @@ document.addEventListener("click",e=>{
   if("clcancel" in ds){S.clEdit=null;render();return}
   if(ds.clsave&&S.admin){const g=k=>Math.max(0,Math.round(num(($("#cl-"+k)||{}).value)));const sq=(($("#cl-squadra")||{}).value||"").trim();if(!sq){toast("Scrivi il nome della squadra");return}
     const patch={squadra:sq,v:g("v"),n:g("n"),p:g("p"),gf:g("gf"),gs:g("gs")};S.clEdit=null;render();safe(S.db.doc(col("classifica")+"/"+ds.clsave).update(patch),"Classifica aggiornata. Ricordati di premere Pubblica per i giocatori");return}
-  if(ds.clsync&&S.admin){const r=seasonRecord();safe(S.db.doc(col("classifica")+"/"+ds.clsync).update({v:r.v,n:r.n,p:r.p,gf:r.gf,gs:r.gs}),"Numeri presi dalle giornate");return}
+  if(ds.clsync&&S.admin){const r=leagueRecord();safe(S.db.doc(col("classifica")+"/"+ds.clsync).update({v:r.v,n:r.n,p:r.p,gf:r.gf,gs:r.gs}),"Numeri presi dalle giornate");return}
   if(ds.cldel&&S.admin){S.confirm="cl:"+ds.cldel;render();return}
   if(ds.cldelyes&&S.admin){S.confirm=null;safe(S.db.doc(col("classifica")+"/"+ds.cldelyes).delete(),"Squadra tolta dalla classifica");return}
 });
@@ -3144,7 +3145,7 @@ document.addEventListener("submit",async e=>{
     await safe(S.db.collection(col("cassa")).add(mv),mv.tipo==="entrata"?"Entrata aggiunta alla cassa":"Spesa aggiunta alla cassa");return}
   if(e.target.id==="addTeam"){e.preventDefault();if(!S.admin)return;
     const nome=$("#nt-nome").value.trim();if(!nome)return;
-    const noi=$("#nt-noi").checked||/gemina/i.test(nome),r=noi?seasonRecord():{v:0,n:0,p:0,gf:0,gs:0};
+    const noi=$("#nt-noi").checked||/gemina/i.test(nome),r=noi?leagueRecord():{v:0,n:0,p:0,gf:0,gs:0};
     await safe(S.db.collection(col("classifica")).add({squadra:nome,v:r.v,n:r.n,p:r.p,gf:r.gf,gs:r.gs,noi,ord:Math.max(0,...(S.classifica||[]).map(x=>num(x.ord)).filter(x=>x<999))+1}),noi?`${nome} aggiunta con i numeri delle giornate`:`${nome} aggiunta alla classifica`);return}
 });
 /* tooltip dei grafici */
