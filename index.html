@@ -18,6 +18,8 @@
 #ag-prize{position:relative;isolation:isolate;width:min(100%,290px);margin:0 auto 10px;overflow:hidden;text-align:left;background:#191524;color:white;border:2px solid var(--lime);border-radius:18px;box-shadow:0 8px 30px #000a} #ag-prize img{display:block;width:100%;height:auto;max-height:52vh;max-height:52dvh;object-fit:cover;object-position:center 48%;aspect-ratio:3/4} #ag-prize figcaption{padding:10px 14px;background:#221633} #ag-prize small{color:#d7ff70;font-weight:800;letter-spacing:.07em} #ag-prize strong{display:block;font-size:clamp(1.45rem,7vw,2.1rem);line-height:1.05} #ag-prize p{margin:5px 0 0;line-height:1.25}
 @media(max-width:700px){.ag-grid{grid-template-columns:1fr}.ag-promo{min-height:4rem;font-size:2rem}#ag-dialog{width:calc(100% - 12px);max-height:calc(100% - 12px);max-height:calc(100dvh - 12px);padding:12px}#ag-open-prize{margin:.6rem 0 0}}
 </style>
+<link rel="stylesheet" href="join-gallery.css">
+<script defer src="join-gallery.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrapper head">
@@ -65,7 +67,20 @@
 <button type="button" id="ag-retry">Gioca ancora</button></div></dialog>
 </section>
 <section id="sponsor" class="wrapper sponsors"><div><p class="eyebrow">PARTNER</p><h2>I nostri sponsor</h2></div><div class="sponsor light"><img src="media/chicchissimo.webp" alt="Chicchissimo" loading="lazy"></div><a class="sponsor" href="https://direttodacri.com"><img src="media/diretto.webp" alt="DirettodaCri.com" loading="lazy"></a><a class="sponsor light" href="https://www.instagram.com/lachiusatattooclub/" aria-label="Visita Lachiusa Tattoo Club su Instagram"><img src="media/lachiusa-tattoo-club.webp" alt="Lachiusa Tattoo Club" loading="lazy"></a><a class="sponsor cornetteria" href="https://www.instagram.com/lacornetteria081/" aria-label="Visita Cornetteria 081 su Instagram"><img src="media/cornetteria-081.jpg" alt="Cornetteria 081" loading="lazy"></a></section>
-<section id="contatti" class="contact"><div class="wrapper contact-grid"><img src="media/squadra-spogliatoio.webp" alt="La GEMINA FC riunita nello spogliatoio" width="1536" height="1152" loading="lazy"><div><h2>Unisciti a noi</h2><p>Vuoi giocare con la Gemina o proporci una collaborazione?</p><div class="actions"><a class="button lime" href="https://www.instagram.com/gemina_fc/">Gioca con noi</a><a class="button outline" href="https://ig.me/m/gemina_fc">Collabora con noi</a></div><p>Scrivici su Instagram a <strong>@gemina_fc</strong>.</p></div></div></section>
+<section id="contatti" class="contact"><div class="wrapper contact-grid"><div class="join-gallery" role="region" aria-label="Foto della Gemina FC" aria-roledescription="carosello">
+  <div class="join-track" id="join-gallery-photos" tabindex="0" aria-label="Foto, usa le frecce o scorri lateralmente">
+    <div class="join-slide"><img src="media/squadra-spogliatoio.webp" alt="La GEMINA FC riunita nello spogliatoio" width="1536" height="1152" loading="lazy" decoding="async" draggable="false"></div>
+    <div class="join-slide"><img src="media/gemina-squadra-in-campo.webp" alt="La squadra della GEMINA FC in posa sul campo" width="1179" height="1552" loading="lazy" decoding="async" draggable="false"></div>
+    <div class="join-slide"><img src="media/gemina-gruppo-spogliatoio.webp" alt="La squadra della GEMINA FC festeggia nello spogliatoio" width="1536" height="864" loading="lazy" decoding="async" draggable="false"></div>
+  </div>
+  <div class="join-controls" hidden>
+    <button type="button" class="join-prev" aria-label="Foto precedente" aria-controls="join-gallery-photos">‹</button>
+    <span class="join-count" aria-hidden="true">1 / 3</span>
+    <button type="button" class="join-next" aria-label="Foto successiva" aria-controls="join-gallery-photos">›</button>
+    <button type="button" class="join-play" aria-controls="join-gallery-photos">Pausa</button>
+    <span class="join-status" aria-live="polite"></span>
+  </div>
+</div><div><h2>Unisciti a noi</h2><p>Vuoi giocare con la Gemina o proporci una collaborazione?</p><div class="actions"><a class="button lime" href="https://www.instagram.com/gemina_fc/">Gioca con noi</a><a class="button outline" href="https://ig.me/m/gemina_fc">Collabora con noi</a></div><p>Scrivici su Instagram a <strong>@gemina_fc</strong>.</p></div></div></section>
 </main>
 <footer class="wrapper foot"><span>GEMINA FC · Calcio a 8</span><button type="button" data-access>Area giocatori</button></footer>
 <dialog id="access"><form method="dialog"><button class="close" aria-label="Chiudi">×</button></form><p class="eyebrow">GEMINA FC</p><h2>Spogliatoio</h2><p>Partite, allenamenti, eventi della settimana, quote e statistiche.</p><a id="open-app" class="button lime" hidden>Apri l’app giocatori</a><p id="app-status">Il collegamento all’app giocatori sarà disponibile qui.</p></dialog>

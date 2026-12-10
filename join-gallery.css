@@ -1,0 +1,13 @@
+.join-gallery{min-width:0;width:100%}
+.join-track{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;background:#171020;border-radius:12px;border-bottom:4px solid var(--lime)}
+.join-track::-webkit-scrollbar{display:none}
+.join-slide{flex:0 0 100%;min-width:0;aspect-ratio:4/3;scroll-snap-align:start}
+.join-slide img{display:block;width:100%;height:100%;object-fit:contain}
+.join-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.join-controls[hidden]{display:none}
+.join-controls button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid #ffffff45;border-radius:9px;background:#1a102a;color:#fff;font:inherit;cursor:pointer;touch-action:manipulation}
+.join-controls .join-prev,.join-controls .join-next{font-size:26px;line-height:1}
+.join-controls button:hover{border-color:var(--lime)}
+.join-controls button:focus-visible,.join-track:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.join-count{color:#fff;font-variant-numeric:tabular-nums;min-width:42px;text-align:center}
+.join-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
