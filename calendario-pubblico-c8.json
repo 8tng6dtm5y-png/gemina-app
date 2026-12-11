@@ -1,0 +1,199 @@
+[
+  {
+    "data": "2027-04-29",
+    "orario": "20:00",
+    "avversario": "LONGOBARDA FC",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": false,
+    "risultato": null
+  },
+  {
+    "data": "2027-04-12",
+    "orario": "21:00",
+    "avversario": "UNITED NOVA",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2027-03-16",
+    "orario": "20:00",
+    "avversario": "V.G. FULGOR",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": false,
+    "risultato": null
+  },
+  {
+    "data": "2027-03-02",
+    "orario": "21:00",
+    "avversario": "GIAROLE",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2027-02-09",
+    "orario": "21:00",
+    "avversario": "STAY O'PARTY",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2027-02-04",
+    "orario": "20:00",
+    "avversario": "FC POPOLO",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": false,
+    "risultato": null
+  },
+  {
+    "data": "2027-01-26",
+    "orario": "21:00",
+    "avversario": "SHQIPE CASALE",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2026-12-03",
+    "orario": "21:00",
+    "avversario": "LONGOBARDA",
+    "luogo": "BIANCHI",
+    "trasferta": false,
+    "risultato": [
+      4,
+      3
+    ]
+  },
+  {
+    "data": "2026-11-16",
+    "orario": "20:00",
+    "avversario": "UNITED NOVA",
+    "luogo": "",
+    "trasferta": false,
+    "risultato": [
+      9,
+      3
+    ]
+  },
+  {
+    "data": "2026-11-11",
+    "orario": "20:00",
+    "avversario": "FULGOR",
+    "luogo": "Bianchi",
+    "trasferta": false,
+    "risultato": [
+      1,
+      4
+    ]
+  },
+  {
+    "data": "2026-10-28",
+    "orario": "20:00",
+    "avversario": "GIAROLE",
+    "luogo": "",
+    "trasferta": false,
+    "risultato": [
+      5,
+      5
+    ]
+  },
+  {
+    "data": "2026-10-19",
+    "orario": "",
+    "avversario": "STAY O PARTY",
+    "luogo": "",
+    "trasferta": false,
+    "risultato": [
+      2,
+      3
+    ]
+  },
+  {
+    "data": "2026-10-14",
+    "orario": "",
+    "avversario": "POPOLO FC",
+    "luogo": "",
+    "trasferta": false,
+    "risultato": [
+      7,
+      4
+    ]
+  },
+  {
+    "data": "2026-10-07",
+    "orario": "",
+    "avversario": "SHQIPE CASALE",
+    "luogo": "",
+    "trasferta": false,
+    "risultato": [
+      8,
+      3
+    ]
+  },
+  {
+    "data": "2027-04-06",
+    "orario": "21:00",
+    "avversario": "FORMIGLIANA CALCIO",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2027-03-30",
+    "orario": "20:00",
+    "avversario": "A.S. TRONZI",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2027-03-23",
+    "orario": "21:00",
+    "avversario": "TURRICOLA TERRUGGIA FB",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2027-02-23",
+    "orario": "20:00",
+    "avversario": "CANTERA FBC",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2027-02-16",
+    "orario": "20:00",
+    "avversario": "J.C.P.",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2027-01-19",
+    "orario": "21:00",
+    "avversario": "RONZONESE",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2027-01-12",
+    "orario": "21:00",
+    "avversario": "A.C. MEDESE",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  },
+  {
+    "data": "2026-12-14",
+    "orario": "21:00",
+    "avversario": "FC TIBURON",
+    "luogo": "Campo E. Bianchi",
+    "trasferta": true,
+    "risultato": null
+  }
+]
