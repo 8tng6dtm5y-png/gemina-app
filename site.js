@@ -91,7 +91,11 @@ function renderMatches(data, fallback = false) {
   const matches = data.filter(m=>m && validDay(m.data) && plain(m.avversario))
     .sort((a,b)=>a.data.localeCompare(b.data) || plain(a.orario).localeCompare(plain(b.orario)));
   const today = romeIso.format(new Date());
-  const upcoming = matches.filter(m=>m.data >= today && !played(m));
+  const future = matches.filter(m=>m.data >= today && !played(m));
+  // Show only the nearest fixture within seven days; keep the full record in Spogliatoio.
+  const limit = day(today);
+  limit.setUTCDate(limit.getUTCDate() + 7);
+  const upcoming = future[0]?.data <= limit.toISOString().slice(0,10) ? future.slice(0,1) : [];
   const next = upcoming[0];
   const featured = featuredMatch(matches,today,next);
   const players = next && publishedPlayers(next);
@@ -100,9 +104,9 @@ function renderMatches(data, fallback = false) {
   lineupToggle.textContent = 'Vedi formazione';
   lineupToggle.setAttribute('aria-expanded','false');
   lineupPanel.replaceChildren(...(players?.length ? lineup(next,players) : []));
-  nextMatch.textContent = next ? teamLabel(next)+' · '+matchInfo(next) : 'Partita da definire';
+  nextMatch.textContent = next ? teamLabel(next)+' · '+matchInfo(next) : future.length ? 'Nessuna partita imminente.' : 'Partita da definire';
 
-  byId('matchday-when').textContent = featured ? teamLabel(featured)+' · '+matchInfo(featured) : 'Partita da definire';
+  byId('matchday-when').textContent = featured ? teamLabel(featured)+' · '+matchInfo(featured) : future.length ? 'Nessun Match Day imminente.' : 'Partita da definire';
   const matchdayPlayers = featured && publishedPlayers(featured);
   byId('matchday-lineup').replaceChildren(...(matchdayPlayers?.length ? lineup(featured,matchdayPlayers) : featured ? [el('p','Formazione non ancora pubblicata.')] : []));
   const row = m => listRow(teamLabel(m),matchInfo(m));
